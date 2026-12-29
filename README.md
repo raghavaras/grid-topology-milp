@@ -1,5 +1,38 @@
 # Electrical topology detection from telemetry
 
+## Overview
+
+### The problem
+
+Energy monitoring and fault investigation depend on knowing how an electrical installation is connected, but wiring diagrams are often missing or out of date. Mapping feeders by hand takes time, and usually only some of the feeders have sensors.
+
+### What this tool does
+
+This tool reads a CSV of active power measurements and infers the tree of monitored feeders without a wiring diagram, linking each feeder to its nearest monitored upstream feeder. It offers two methods: a correlation-based integer program solved by selecting the best parent for each feeder, and a mixed-integer linear program that also requires each feeder's children to draw no more than the feeder itself. Comparing the two outputs shows engineers which connections to check first.
+
+### Key result
+
+**[X% of feeder connections correctly recovered]** across [N feeders and dataset], computed in **[runtime on N feeders]**.
+
+![Recovered vs actual topology](docs/topology.png)
+
+### Quick start
+
+Provide `telemetry.csv` with a header and three columns: timestamp, feeder ID and non-negative active power in watts. Run from the repository root:
+
+```bash
+pip install numpy pandas "scipy>=1.9"
+python detect_topology.py telemetry.csv --out topology.csv
+```
+
+The output CSV gives the parent of each monitored feeder under both methods.
+
+### Tech stack
+
+**Python 3.9+** · **NumPy** · **pandas** · **SciPy (HiGHS)** · **Integer programming / MILP**
+
+---
+
 Recover the tree structure of an electrical installation (which feeder is
 fed by which) using only power measurements from sensors installed on some of
 its feeders. No wiring diagram is needed.
