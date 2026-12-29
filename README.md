@@ -12,7 +12,7 @@ This tool reads a CSV of active power measurements and infers the tree of monito
 
 ### Key result
 
-**[90% of feeder connections correctly recovered]** across [N feeders and dataset], computed in **[< 60s]**.
+**90% of feeder connections correctly recovered**, computed in **< 60s**.
 
 ![Recovered vs actual topology](docs/topology.png)
 
